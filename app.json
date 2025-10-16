@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "ENA-app",
-    "slug": "ENA-app",
+    "name": "ENA",
+    "slug": "ENA",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
