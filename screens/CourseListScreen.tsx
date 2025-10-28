@@ -1,3 +1,5 @@
+
+
 import React, { useState } from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity, Image, ScrollView, TextInput, Modal } from 'react-native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -253,7 +255,7 @@ export default function CourseListScreen({ navigation }: Props) {
             </Text>
 
             <View style={styles.detailRatingContainer}>
-              <Ionicons name="star" size={16} color="#FFD700" />
+              <Ionicons name="star" size={16} color="#00b6b2" />
               <Text style={styles.detailRatingText}>
                 {selectedCourse.rating} ({selectedCourse.reviews} reviews)
               </Text>
@@ -265,7 +267,7 @@ export default function CourseListScreen({ navigation }: Props) {
             <Text style={styles.sectionTitle}>What You'll Learn:</Text>
             {selectedCourse.learnList.map((item, index) => (
               <View key={index} style={styles.learnItem}>
-                <Ionicons name="checkmark-circle" size={20} color="#4CAF50" />
+                <Ionicons name="checkmark-circle" size={20} color="#00b6b2" />
                 <Text style={styles.learnText}>{item}</Text>
               </View>
             ))}
@@ -282,7 +284,7 @@ export default function CourseListScreen({ navigation }: Props) {
             onPress={() => {
               setSelectedCourse(null);
               navigation.navigate('MainTabs' as any, { 
-                screen: 'Calculator' 
+                screen: 'Fees' 
               });
             }}
           >
@@ -442,7 +444,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: 'bold',
     marginBottom: 8,
-    color: '#fff'
+    color: '#000'
   },
   description: {
     fontSize: 13,
@@ -513,14 +515,14 @@ const styles = StyleSheet.create({
      position: 'absolute',
     top: -9,
     right: -9,
-    backgroundColor: '#00b6b2',
+    backgroundColor: '#fff',
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 8,
     zIndex: 20,
   },
   signUpButtonText: {
-    color: '#fff',
+    color: '#000000',
     fontWeight: '600',
     fontSize: 14,
   },
@@ -554,6 +556,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 8,
     color: '#333',
+    backgroundColor: '#fff',
   },
   detailRatingContainer: {
     flexDirection: 'row',

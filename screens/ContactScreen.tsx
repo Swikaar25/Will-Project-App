@@ -114,14 +114,14 @@ const styles = StyleSheet.create({
      position: 'absolute',
     top: 18,
     right: 20,
-    backgroundColor: '#00b6b2',
+    backgroundColor: '#fff',
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 8,
     zIndex: 20,
   },
   signUpButtonText: {
-    color: '#fff',
+    color: '#000000',
     fontWeight: '600',
     fontSize: 14,
   },
@@ -184,12 +184,12 @@ const styles = StyleSheet.create({
   venueLocation: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#ffffff',
+    color: '#000000',
     marginBottom: 8
   },
   venueAddress: {
     fontSize: 14,
-    color: '#ffffff',
+    color: '#000000',
     marginBottom: 12,
     opacity: 0.9,
     lineHeight: 20

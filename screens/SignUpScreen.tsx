@@ -53,23 +53,15 @@ export default function SignUpScreen({ navigation }: Props) {
       return;
     }
 
-    // Phone validation (basic)
-    if (phone.length < 10) {
-      Alert.alert('Error', 'Please enter a valid phone number');
+    // Phone validation (exactly 10 digits)
+    const digitsOnly = phone.replace(/\D/g, '');
+    if (digitsOnly.length !== 10) {
+      Alert.alert('Error', 'Please enter a valid 10-digit phone number');
       return;
     }
 
-    // If all validation passes
-    Alert.alert(
-      'Success',
-      'Your account has been created successfully!',
-      [
-        {
-          text: 'OK',
-          onPress: () => navigation.goBack(),
-        },
-      ]
-    );
+    // If all validation passes, navigate to congratulations screen
+    navigation.replace('Congratulations', undefined);
   };
 
   return (

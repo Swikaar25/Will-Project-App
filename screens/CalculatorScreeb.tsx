@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, FlatList, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, StyleSheet, FlatList, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, Modal } from 'react-native';
 import Checkbox from 'expo-checkbox';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
-
 interface Course {
   id: string;
   title: string;
@@ -27,6 +26,8 @@ export default function CalculatorScreen() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [quoteModalVisible, setQuoteModalVisible] = useState(false); // <- added
+  const [quoteError, setQuoteError] = useState<string | null>(null); // <- error message state
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
   const toggleCourse = (id: string) => {
@@ -131,22 +132,104 @@ export default function CalculatorScreen() {
         {/* Get Quote Button */}
         <TouchableOpacity
           style={styles.quoteButton}
-          onPress={() =>
-            alert(
-              `Quote sent!\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nTotal: R${total.toFixed(2)}`
-            )
-          }
+          onPress={() => {
+            // contact details validation
+            if (!name.trim() || !phone.trim() || !email.trim()) {
+              setQuoteError('Please fill in your details.');
+              setQuoteModalVisible(true);
+              return;
+            }
+
+            // email validation - must contain @gmail.com
+            if (!email.toLowerCase().endsWith('@gmail.com')) {
+              setQuoteError('Please enter a valid Email address');
+              setQuoteModalVisible(true);
+              return;
+            }
+
+            // phone validation - exactly 10 digits
+            const digitsOnly = phone.replace(/\D/g, '');
+            if (digitsOnly.length !== 10) {
+              setQuoteError('Please enter a valid 10-digit phone number.');
+              setQuoteModalVisible(true);
+              return;
+            }
+
+            // course selection validation
+            if (selectedCourses.length === 0) {
+              setQuoteError('Please select at least one course.');
+              setQuoteModalVisible(true);
+              return;
+            }
+
+            // all valid -> show success modal
+            setQuoteError(null);
+            setQuoteModalVisible(true);
+          }}
         >
-          <Text style={styles.quoteText}>Get Quote</Text>
+          <Text style={styles.quoteText}>Request Consultant</Text>
         </TouchableOpacity>
 
-        {/* Sign Up Button */}
-        <TouchableOpacity
-          style={styles.signUpButton}
-          onPress={() => navigation.navigate('SignUp')}
+
+        {/* Success/Error Modal */}
+        <Modal
+          visible={quoteModalVisible}
+          transparent
+          animationType="slide"
+          onRequestClose={() => setQuoteModalVisible(false)}
         >
-          <Text style={styles.signUpText}>Sign Up</Text>
-        </TouchableOpacity>
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalContainer}>
+              {quoteError ? (
+                <>
+                  <Text style={styles.modalErrorTitle}>Please check details</Text>
+                  <View style={styles.modalBody}>
+                    <Text style={styles.modalErrorText}>{quoteError}</Text>
+                  </View>
+                  <TouchableOpacity
+                    style={styles.modalErrorButton}
+                    onPress={() => setQuoteModalVisible(false)}
+                  >
+                    <Text style={styles.modalErrorButtonText}>
+                      {quoteError.includes('select') ? 'Select Courses' : 'Fill Details'}
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              ) : (
+                <>
+                  <Text style={styles.modalTitle}>
+                    <Text style={styles.emoji}>🎉</Text> Thank you! <Text style={styles.emoji}>🎉</Text>
+                  </Text>
+                  <View style={styles.modalBody}>
+                    <Text style={styles.modalSuccessText}>
+                      Your Information has been saved 🎊
+                    </Text>
+                    <Text style={styles.modalInfoText}>
+                      A consultant will contact you shortly to finalize your booking and answer any questions.
+                    </Text>
+                  </View>
+                  <View style={styles.modalButtonRow}>
+                    <TouchableOpacity
+                      style={[styles.modalActionButton, styles.modalCancelButton]}
+                      onPress={() => setQuoteModalVisible(false)}
+                    >
+                      <Text style={styles.modalButtonText}>Cancel</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.modalActionButton, styles.modalSignUpButton]}
+                      onPress={() => {
+                        setQuoteModalVisible(false);
+                        navigation.navigate('SignUp');
+                      }}
+                    >
+                      <Text style={styles.modalButtonText}>Sign up</Text>
+                    </TouchableOpacity>
+                  </View>
+                </>
+              )}
+            </View>
+          </View>
+        </Modal>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -296,5 +379,119 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontWeight: "bold",
     fontSize: 16,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  modalContainer: {
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: '#FFFDFB',
+    borderRadius: 14,
+    padding: 18,
+    elevation: 6,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#E5784C',
+    textAlign: 'center',
+    marginBottom: 12,
+  },
+  modalBody: {
+    marginBottom: 14,
+  },
+  modalRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 6,
+    borderBottomWidth: 0.5,
+    borderBottomColor: '#eee',
+  },
+  modalButtonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+  },
+  modalCloseButton: {
+    flex: 1,
+    marginRight: 8,
+    backgroundColor: '#E5784C',
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  modalSignUpButton: {
+    flex: 1,
+    marginLeft: 8,
+    backgroundColor: '#00B6B2',
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  modalButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+  },
+  modalSuccessText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#333',
+    textAlign: 'center',
+    marginBottom: 12,
+  },
+  modalInfoText: {
+    fontSize: 16,
+    color: '#666',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 20,
+  },
+  modalErrorText: {
+    fontSize: 18,
+    color: '#333',
+    textAlign: 'center',
+    marginBottom: 24,
+    lineHeight: 24,
+  },
+  modalErrorTitle: {
+    fontSize: 24,
+    fontWeight: '600',
+    color: '#E5784C',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  modalErrorButton: {
+    backgroundColor: '#E5784C',
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    alignItems: 'center',
+    width: '100%',
+  },
+  modalErrorButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  modalActionButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginHorizontal: 8,
+  },
+  modalCancelButton: {
+    backgroundColor: '#00B6B2',
+  },
+  modalSignUpButton: {
+    backgroundColor: '#E5784C',
+  },
+  emoji: {
+    fontSize: 24,
   },
 });

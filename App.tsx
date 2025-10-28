@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { TransitionPresets, CardStyleInterpolators } from '@react-navigation/stack';
 
 // Screens
 import SplashScreen from './screens/SplashScreen';
@@ -12,15 +13,15 @@ import CourseDetailScreen from './screens/CourseDetailScreen';
 import CalculatorScreen from './screens/CalculatorScreeb';
 import ContactScreen from './screens/ContactScreen';
 import SignUpScreen from './screens/SignUpScreen';
+import CongratulationsScreen from './screens/CongratulationsScreen';
 
 export type RootStackParamList = {
   Splash: undefined;
-  MainTabs: {
-    screen?: string;
-  };
+  MainTabs: undefined;
   CourseDetail: { id: string; title: string };
   SignUp: undefined;
-  Calculator: undefined;
+  Congratulations: undefined; // Add this line
+  Fees: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -39,11 +40,11 @@ function MainTabs() {
         }}
       />
       <Tab.Screen
-        name="Calculator"
+        name="Fees"
         component={CalculatorScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Icon name="calculator-outline" size={size} color={color} />
+            <Icon name="cart-outline" size={size} color={color} />
           ),
         }}
       />
@@ -63,11 +64,27 @@ function MainTabs() {
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator
+        initialRouteName="Splash"
+        screenOptions={{ headerShown: false }}
+      >
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen name="MainTabs" component={MainTabs} />
-        <Stack.Screen name="CourseDetail" component={CourseDetailScreen} />
-        <Stack.Screen name="SignUp" component={SignUpScreen} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="SignUp"
+          component={SignUpScreen}
+          options={{
+            cardStyle: { backgroundColor: '#f5f5f5' },
+          }}
+        />
+        <Stack.Screen
+          name="Congratulations"
+          component={CongratulationsScreen}
+          options={{
+            cardStyle: { backgroundColor: '#ff6f00' },
+            presentation: 'transparentModal',
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
