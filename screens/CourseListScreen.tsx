@@ -4,11 +4,24 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
 import { Ionicons } from '@expo/vector-icons';
 
+/*--CODE ATTRIBUTION--*/
+/*--TITLE: TypeScript Object Types--*/
+/*--AUTHOR: W3Schools--*/
+/*--DATE: Accessed 2025--*/
+/*--VERSION: Current--*/
+/*--AVAILABLE: https://www.w3schools.com/typescript/typescript_object_types.php--*/
+
 type CourseListNavProp = StackNavigationProp<RootStackParamList, 'MainTabs'>;
 
 interface Props {// Props for CourseListScreen component
   navigation: CourseListNavProp;// Navigation prop
 }
+/*--CODE ATTRIBUTION--*/
+/*--TITLE: TypeScript Arrays--*/
+/*--AUTHOR: W3Schools--*/
+/*--DATE: Accessed 2025--*/
+/*--VERSION: Current--*/
+/*--AVAILABLE: https://www.w3schools.com/typescript/typescript_arrays.php--*/
 
 // ✅ COURSES WITH IMAGE URLS ADDED AND BADGES , DESCRIPTIONS, RATINGS ,REVIEWS , LEARNING OUTCOMES AND CATEGORIES
 const courses = [
@@ -159,13 +172,31 @@ const courses = [
 ];
 
 import Logo from '../assets/logo.png';// Importing logo image
+/*--CODE ATTRIBUTION--*/
+/*--TITLE: React Components--*/
+/*--AUTHOR: W3Schools--*/
+/*--DATE: Accessed 2025--*/
+/*--VERSION: Current--*/
+/*--AVAILABLE: https://www.w3schools.com/react/react_components.asp--*/
 
 export default function CourseListScreen({ navigation }: Props) {// Props for CourseListScreen component
+  /*--CODE ATTRIBUTION--*/
+/*--TITLE: React Components--*/
+/*--AUTHOR: W3Schools--*/
+/*--DATE: Accessed 2025--*/
+/*--VERSION: Current--*/
+/*--AVAILABLE: https://www.w3schools.com/react/react_components.asp--*/
+
   const [selectedCourse, setSelectedCourse] = React.useState(null);// Selected course state
   const [searchText, setSearchText] = useState('');// Search text state
   const [filteredCourses, setFilteredCourses] = useState(courses);// Filtered courses state
   const [filterModalVisible, setFilterModalVisible] = useState(false);// Filter modal visibility state
-
+  /*--CODE ATTRIBUTION--*/
+  /*--TITLE: TypeScript Functions--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/typescript/typescript_functions.php--*/
   const handleSearch = (text) => {// Handle search input
     setSearchText(text);// Update search text state
     const filtered = courses.filter(course =>// Filter courses based on search text
@@ -183,6 +214,12 @@ export default function CourseListScreen({ navigation }: Props) {// Props for Co
       setFilteredCourses(filtered);// Update filtered courses state
     }
   };
+    /*--CODE ATTRIBUTION--*/
+  /*--TITLE: React Lists and Keys--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/react/react_lists.asp--*/
 
   const renderCourseCard = ({ item }) => (// Render individual course card
     <View style={styles.card}>
@@ -227,7 +264,12 @@ export default function CourseListScreen({ navigation }: Props) {// Props for Co
       </View>
     </View>
   );
-
+ /*--CODE ATTRIBUTION--*/
+  /*--TITLE: React Conditional Rendering--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/react/react_conditional_rendering.asp--*/
   if (selectedCourse) {// If a course is selected, show course detail view
     return (// Course Detail View
       <View style={styles.detailContainer}>
