@@ -4,52 +4,82 @@ import Checkbox from 'expo-checkbox';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
-interface Course {
-  id: string;
-  title: string;
-  price: number;
-  duration: string;
+
+// Code Attribution
+// Title: TypeScript Object Types
+// Author: W3Schools
+// Date: 18 October 2025
+// Version: Not specified
+// Availability: https://www.w3schools.com/typescript/typescript_object_types.php
+// ==================== TYPES ====================//
+interface Course {// Course object type
+  id: string;// Unique course ID
+  title: string;// Course title
+  price: number;// Course price
+  duration: string;// Course duration
 }
 
-const courses: Course[] = [
-  { id: '1', title: 'First Aid & CPR', price: 1500, duration: '6 months' },
-  { id: '2', title: 'Life Skills', price: 1500, duration: '6 months' },
-  { id: '3', title: 'Sewing & Tailoring', price: 1500, duration: '6 months' },
-  { id: '4', title: 'Landscaping', price: 1500, duration: '6 months' },
-  { id: '5', title: 'Child Minding', price: 750, duration: '6 weeks' },
-  { id: '6', title: 'Cooking', price: 750, duration: '6 weeks' },
-  { id: '7', title: 'Garden Maintenance', price: 750, duration: '6 weeks' },
+// Code Attribution
+// Title: TypeScript Arrays
+// Author: W3Schools
+// Date: 18 October 2025
+// Version: Not specified
+// Availability: https://www.w3schools.com/typescript/typescript_arrays.php
+//===================== DATA ====================//
+const courses: Course[] = [// List of available courses
+  { id: '1', title: 'First Aid & CPR', price: 1500, duration: '6 months' },// Course 1
+  { id: '2', title: 'Life Skills', price: 1500, duration: '6 months' },// Course 2
+  { id: '3', title: 'Sewing & Tailoring', price: 1500, duration: '6 months' },// Course 3
+  { id: '4', title: 'Landscaping', price: 1500, duration: '6 months' },// Course 4
+  { id: '5', title: 'Child Minding', price: 750, duration: '6 weeks' },// Course 5
+  { id: '6', title: 'Cooking', price: 750, duration: '6 weeks' },// Course 6
+  { id: '7', title: 'Garden Maintenance', price: 750, duration: '6 weeks' },// Course 7
 ];
 
-export default function CalculatorScreen() {
-  const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
+//Code Attribution
+//Title: TypeScript Simple Types
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_simple_types.php
+//===================== MAIN COMPONENT ====================//
+export default function CalculatorScreen() {// CalculatorScreen component
+  //=================== STATES ====================//
+  const [selectedCourses, setSelectedCourses] = useState<string[]>([]);// Selected course IDs
+  const [name, setName] = useState('');// User name
+  const [phone, setPhone] = useState('');// User phone number
+  const [email, setEmail] = useState('');// User email address
   const [quoteModalVisible, setQuoteModalVisible] = useState(false); // <- added
   const [quoteError, setQuoteError] = useState<string | null>(null); // <- error message state
-  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();// Navigation prop
+  
+  //===================== TOGGLE COURSE ====================//
   const toggleCourse = (id: string) => {
     setSelectedCourses((prev) =>
       prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
     );
   };
-
-  const subtotal = selectedCourses.reduce((sum, id) => {
-    const course = courses.find((c) => c.id === id);
-    return sum + (course ? course.price : 0);
+//Code Attribution
+  //Title: TypeScript Functions
+  //Author: W3Schools
+  //Date: 18 October 2025
+  //Version: Not specified
+  //Availability: https://www.w3schools.com/typescript/typescript_functions.php
+ //===================== CALCULATIONS ====================//
+  const subtotal = selectedCourses.reduce((sum, id) => {// Calculate subtotal of selected courses
+    const course = courses.find((c) => c.id === id);// Find course by ID
+    return sum + (course ? course.price : 0);// Add course price to sum
   }, 0);
 
   const discount = selectedCourses.length >= 2 ? subtotal * 0.1 : 0; // 10% bundle discount
   const vat = (subtotal - discount) * 0.15; // 15% VAT
-  const total = subtotal - discount + vat;
-
+  const total = subtotal - discount + vat;// Final total cost
+//===================== RENDER ====================//
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
+    <KeyboardAvoidingView//Keyboard avoiding view for better input handling
+      style={{ flex: 1 }}// Full screen flex
+      behavior={Platform.OS === "ios" ? "padding" : "height"}// Behavior based on platform
+      keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}// Offset for keyboard
     >
       <ScrollView
         style={styles.container}
@@ -234,7 +264,7 @@ export default function CalculatorScreen() {
     </KeyboardAvoidingView>
   );
 }
-
+// ==================== STYLES ====================//
 const styles = StyleSheet.create({
   container: {
     flex: 1,

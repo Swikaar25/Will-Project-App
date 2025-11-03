@@ -5,39 +5,56 @@ import { RootStackParamList } from '../App';
 import { Ionicons } from '@expo/vector-icons';
 import ConfettiCannon from 'react-native-confetti-cannon';
 
-type CongratulationsNavProp = StackNavigationProp<RootStackParamList, 'Congratulations'>;
+ 
+//Code Attribution
+//Title: TypeScript Object Types
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_object_types.php
 
-interface Props {
-  navigation: CongratulationsNavProp;
+// ==================== TYPES ====================//
+type CongratulationsNavProp = StackNavigationProp<RootStackParamList, 'Congratulations'>;// Navigation prop type for Congratulations screen
+ 
+interface Props {// Props for CongratulationsScreen component
+  navigation: CongratulationsNavProp;// Navigation prop
 }
-
+//===================== MAIN COMPONENT ====================//
 export default function CongratulationsScreen({ navigation }: Props) {
+  //Code Attribution
+  //Title: TypeScript Null and Undefined
+  //Author: W3Schools
+  //Date: 18 October 2025
+  //Version: Not specified
+  //Availability: https://www.w3schools.com/typescript/typescript_null.php
   const confettiRef = useRef<ConfettiCannon>(null);
+  // ==================== EFFECTS ====================//
+  useEffect(() => {// Start confetti animation on mount
+    setTimeout(() => {// Delay to ensure component is mounted
+      if (confettiRef.current) {// Check if ref is set
+        confettiRef.current.start();// Start confetti animation
+      }// End if
+    }, 100);// 100ms delay
+  }, []);// Empty dependency array to run only once on mount
 
-  useEffect(() => {
-    setTimeout(() => {
-      if (confettiRef.current) {
-        confettiRef.current.start();
-      }
-    }, 100);
-  }, []);
+ // ==================== RENDER ====================//
 
-  return (
+  return (// Main container
     <View style={styles.container}>
       <ConfettiCannon
-        ref={confettiRef}
-        count={200}
-        origin={{x: -10, y: 0}}
-        autoStart={false}
-        fadeOut={true}
-        explosionSpeed={350}
-        fallSpeed={3000}
-        colors={['#ff6f00', '#E5784C', '#fff', '#00b6b2']}
+        ref={confettiRef}// Confetti cannon ref
+        count={200}// Number of confetti pieces
+        origin={{x: -10, y: 0}}// Origin point for confetti
+        autoStart={false}// Disable auto start
+        fadeOut={true}// Enable fade out
+        explosionSpeed={350}// Explosion speed
+        fallSpeed={3000}// Fall speed
+        colors={['#ff6f00', '#E5784C', '#fff', '#00b6b2']}// Confetti colors
       />
       <View style={styles.content}>
         <Image 
-          source={require('../assets/logo.png')}
-          style={styles.logo}
+          source={require('../assets/logo.png')}// App logo image
+          style={styles.logo}// Logo styles
           resizeMode="contain"
         />
         <Text style={styles.title}>
@@ -66,7 +83,7 @@ export default function CongratulationsScreen({ navigation }: Props) {
             <Text style={styles.stepText}>Your journey to success begins now!</Text>
           </View>
         </View>
-
+         
         <TouchableOpacity
           style={styles.button}
           onPress={() => navigation.navigate('MainTabs')}

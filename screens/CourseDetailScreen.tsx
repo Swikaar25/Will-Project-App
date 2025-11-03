@@ -5,17 +5,42 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
 import { Ionicons } from '@expo/vector-icons';
 
-type CourseDetailRouteProp = RouteProp<RootStackParamList, 'CourseDetail'>;
-type CourseDetailNavProp = StackNavigationProp<RootStackParamList, 'CourseDetail'>;
 
-interface Props {
-  route: CourseDetailRouteProp;
-  navigation: CourseDetailNavProp;
+//Code Attribution
+//Title: TypeScript Object Types
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_object_types.php
+
+// ==================== TYPES ====================//
+type CourseDetailRouteProp = RouteProp<RootStackParamList, 'CourseDetail'>;// Route prop type for CourseDetail screen
+type CourseDetailNavProp = StackNavigationProp<RootStackParamList, 'CourseDetail'>;// Navigation prop type for CourseDetail screen
+
+interface Props {// Props for CourseDetailScreen component
+  route: CourseDetailRouteProp;// Route prop
+  navigation: CourseDetailNavProp;// Navigation prop
 }
 
+//Code Attribution
+//Title: TypeScript Functions
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_functions.php
+
+// ==================== MAIN COMPONENT ====================//
 export default function CourseDetailScreen({ route, navigation }: Props) {
+  //get course data from navigation params
   const { course } = route.params;
 
+ // ==================== HANDLERS ====================//
+  // Handler for enrolling in the course
+  const handleEnroll = () => {
+    // Navigate to Fees tab in MainTabs navigator
+    navigation.navigate('MainTabs', { screen: 'Fees' });
+  };
+    // ==================== RENDER ====================//
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -65,7 +90,7 @@ export default function CourseDetailScreen({ route, navigation }: Props) {
           </View>
         ))}
       </ScrollView>
-
+//
       {/* Bottom Bar */}
       <View style={styles.bottomBar}>
         <View style={styles.priceContainer}>
@@ -87,7 +112,7 @@ export default function CourseDetailScreen({ route, navigation }: Props) {
     </View>
   );
 }
-
+// ==================== STYLES ====================//
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 

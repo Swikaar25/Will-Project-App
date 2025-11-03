@@ -1,5 +1,3 @@
-
-
 import React, { useState } from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity, Image, ScrollView, TextInput, Modal } from 'react-native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -8,11 +6,11 @@ import { Ionicons } from '@expo/vector-icons';
 
 type CourseListNavProp = StackNavigationProp<RootStackParamList, 'MainTabs'>;
 
-interface Props {
-  navigation: CourseListNavProp;
+interface Props {// Props for CourseListScreen component
+  navigation: CourseListNavProp;// Navigation prop
 }
 
-// ✅ Courses with image URLs added
+// ✅ COURSES WITH IMAGE URLS ADDED AND BADGES , DESCRIPTIONS, RATINGS ,REVIEWS , LEARNING OUTCOMES AND CATEGORIES
 const courses = [
   {
     id: '1',
@@ -160,37 +158,37 @@ const courses = [
   },
 ];
 
-import Logo from '../assets/logo.png';
+import Logo from '../assets/logo.png';// Importing logo image
 
-export default function CourseListScreen({ navigation }: Props) {
-  const [selectedCourse, setSelectedCourse] = React.useState(null);
-  const [searchText, setSearchText] = useState('');
-  const [filteredCourses, setFilteredCourses] = useState(courses);
-  const [filterModalVisible, setFilterModalVisible] = useState(false);
+export default function CourseListScreen({ navigation }: Props) {// Props for CourseListScreen component
+  const [selectedCourse, setSelectedCourse] = React.useState(null);// Selected course state
+  const [searchText, setSearchText] = useState('');// Search text state
+  const [filteredCourses, setFilteredCourses] = useState(courses);// Filtered courses state
+  const [filterModalVisible, setFilterModalVisible] = useState(false);// Filter modal visibility state
 
-  const handleSearch = (text) => {
-    setSearchText(text);
-    const filtered = courses.filter(course =>
-      course.title.toLowerCase().includes(text.toLowerCase())
+  const handleSearch = (text) => {// Handle search input
+    setSearchText(text);// Update search text state
+    const filtered = courses.filter(course =>// Filter courses based on search text
+      course.title.toLowerCase().includes(text.toLowerCase())// Case-insensitive match
     );
-    setFilteredCourses(filtered);
+    setFilteredCourses(filtered);// Update filtered courses state
   };
 
-  const filterByDuration = (duration: string) => {
-    setFilterModalVisible(false);
-    if (duration === 'all') {
-      setFilteredCourses(courses);
-    } else {
+  const filterByDuration = (duration: string) => {// Filter courses by duration
+    setFilterModalVisible(false);// Close filter modal
+    if (duration === 'all') {// Show all courses
+      setFilteredCourses(courses);// Update filtered courses state
+    } else {// Filter by specific duration
       const filtered = courses.filter(course => course.duration === duration);
-      setFilteredCourses(filtered);
+      setFilteredCourses(filtered);// Update filtered courses state
     }
   };
 
-  const renderCourseCard = ({ item }) => (
+  const renderCourseCard = ({ item }) => (// Render individual course card
     <View style={styles.card}>
       <View style={styles.imageContainer}>
         <Image source={{ uri: item.image }} style={styles.courseImage} />
-        {item.badge && (
+        {item.badge && (// Display badge if available
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{item.badge}</Text>
           </View>
@@ -198,7 +196,7 @@ export default function CourseListScreen({ navigation }: Props) {
       </View>
 
       <View style={styles.contentContainer}>
-        {item.category && (
+        {item.category && (// Display category badge if available
           <View style={styles.categoryBadge}>
             <Text style={styles.categoryText}>{item.category}</Text>
           </View>
@@ -230,21 +228,21 @@ export default function CourseListScreen({ navigation }: Props) {
     </View>
   );
 
-  if (selectedCourse) {
-    return (
+  if (selectedCourse) {// If a course is selected, show course detail view
+    return (// Course Detail View
       <View style={styles.detailContainer}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => setSelectedCourse(null)}
+            style={styles.backButton}// Back button to return to course list
+            onPress={() => setSelectedCourse(null)}// Close course detail view
           >
             <Ionicons name="arrow-back" size={24} color="#333" />
           </TouchableOpacity>
 
-          {selectedCourse.image && (
+          {selectedCourse.image && (// Display course image if available
             <Image
-              source={{ uri: selectedCourse.image }}
-              style={styles.detailImage}
+              source={{ uri: selectedCourse.image }}// Course image source
+              style={styles.detailImage}// Course image style
               resizeMode="cover"
             />
           )}
@@ -280,10 +278,10 @@ export default function CourseListScreen({ navigation }: Props) {
             <Text style={styles.paymentText}>One-time payment</Text>
           </View>
           <TouchableOpacity 
-            style={styles.enrollButton}
+            style={styles.enrollButton}// Enroll button
             onPress={() => {
               setSelectedCourse(null);
-              navigation.navigate('MainTabs' as any, { 
+              navigation.navigate('MainTabs' as any, { // Navigate to MainTabs navigator
                 screen: 'Fees' 
               });
             }}
@@ -295,7 +293,7 @@ export default function CourseListScreen({ navigation }: Props) {
     );
   }
 
-  return (
+  return (// Course List View
     <View style={styles.container}>
       <FlatList
         data={filteredCourses}
@@ -313,7 +311,7 @@ export default function CourseListScreen({ navigation }: Props) {
                   </Text>
                 </View>
                 <TouchableOpacity 
-                  style={styles.signUpButton}
+                  style={styles.signUpButton}// Sign Up button style
                   onPress={() => navigation.navigate('SignUp' as any)}
                 >
                   <Text style={styles.signUpButtonText}>Sign Up</Text>
@@ -324,7 +322,7 @@ export default function CourseListScreen({ navigation }: Props) {
             <View style={styles.searchContainer}>
               <Ionicons
                 name="search"
-                size={24}
+                size={24}// Search icon size
                 color="#888"
                 style={styles.searchIcon}
               />

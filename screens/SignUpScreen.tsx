@@ -14,64 +14,91 @@ import { Ionicons } from '@expo/vector-icons';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
 
+
+//Code Attribution
+//Title: TypeScript Object Types
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_object_types.php
+
+// ==================== TYPES ====================//
 type SignUpNavProp = StackNavigationProp<RootStackParamList, 'SignUp'>;
 
 interface Props {
   navigation: SignUpNavProp;
 }
+ 
+//Code Attribution
+//Title: TypeScript Simple Types
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_simple_types.php
 
+// ==================== MAIN COMPONENT ====================//
 export default function SignUpScreen({ navigation }: Props) {
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+ // ==================== STATE ====================// 
+  const [fullName, setFullName] = useState('');// State for full name input
+  const [email, setEmail] = useState('');// State for email input
+  const [phone, setPhone] = useState('');// State for phone input
+  const [password, setPassword] = useState('');// State for password input
+  const [confirmPassword, setConfirmPassword] = useState('');// State for confirm password input
+  const [showPassword, setShowPassword] = useState(false);// State for showing password
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);// State for showing confirm password
+ 
+  //Code Attribution
+  //Title: TypeScript Functions
+  //Author: W3Schools
+  //Date: 18 October 2025
+  //Version: Not specified
+  //Availability: https://www.w3schools.com/typescript/typescript_functions.php
 
-  const handleSignUp = () => {
+  // ==================== HANDLERS ====================//
+  const handleSignUp = () => {// Function to handle sign up button press
     // Basic validation
-    if (!fullName || !email || !phone || !password || !confirmPassword) {
-      Alert.alert('Error', 'Please fill in all fields');
-      return;
+    if (!fullName || !email || !phone || !password || !confirmPassword) {// Check for empty fields
+      Alert.alert('Error', 'Please fill in all fields');// Show alert if any field is empty
+      return;// Exit function
     }
 
-    if (password !== confirmPassword) {
-      Alert.alert('Error', 'Passwords do not match');
-      return;
+    if (password !== confirmPassword) {// Check if passwords match
+      Alert.alert('Error', 'Passwords do not match');// Show alert if passwords do not match
+      return;// Exit function
     }
 
-    if (password.length < 6) {
-      Alert.alert('Error', 'Password must be at least 6 characters');
-      return;
+    if (password.length < 6) {// Check for password length
+      Alert.alert('Error', 'Password must be at least 6 characters');// Show alert if password is too short
+      return;// Exit function
     }
 
     // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;// Simple regex for email validation
     if (!emailRegex.test(email)) {
-      Alert.alert('Error', 'Please enter a valid email address');
-      return;
+      Alert.alert('Error', 'Please enter a valid email address');// Show alert if email is invalid
+      return;// Exit function
     }
 
     // Phone validation (exactly 10 digits)
     const digitsOnly = phone.replace(/\D/g, '');
     if (digitsOnly.length !== 10) {
-      Alert.alert('Error', 'Please enter a valid 10-digit phone number');
-      return;
+      Alert.alert('Error', 'Please enter a valid 10-digit phone number');// Show alert if phone number is invalid
+      return;// Exit function
+      
     }
 
     // If all validation passes, navigate to congratulations screen
     navigation.replace('Congratulations', undefined);
   };
-
-  return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+  // ==================== RENDER ====================//
+  return (// Main container
+    <KeyboardAvoidingView// Keyboard avoiding view for better input handling
+      style={styles.container}// Full screen container
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}// Keyboard behavior based on platform
     >
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+      <ScrollView// Scroll view for form content
+        showsVerticalScrollIndicator={false}// Hide vertical scroll indicator
+        contentContainerStyle={styles.scrollContent}// Scroll content styling
       >
         {/* Header */}
         <View style={styles.header}>
@@ -101,7 +128,7 @@ export default function SignUpScreen({ navigation }: Props) {
             <View style={styles.inputWrapper}>
               <Ionicons name="person-outline" size={20} color="#888" style={styles.inputIcon} />
               <TextInput
-                style={styles.input}
+                style={styles.input}// Full name input field
                 placeholder="Enter your full name"
                 value={fullName}
                 onChangeText={setFullName}
@@ -217,7 +244,7 @@ export default function SignUpScreen({ navigation }: Props) {
     </KeyboardAvoidingView>
   );
 }
-
+// ==================== STYLES ====================//
 const styles = StyleSheet.create({
   container: {
     flex: 1,

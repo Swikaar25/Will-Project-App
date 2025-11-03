@@ -12,8 +12,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
 import Logo from '../assets/logo.png';
+//something
 
 type SplashNavProp = StackNavigationProp<RootStackParamList, 'Splash'>;
+
 
 interface Props {
   navigation: SplashNavProp;

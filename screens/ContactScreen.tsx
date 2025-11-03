@@ -4,42 +4,59 @@ import { View, Text, StyleSheet, TouchableOpacity, Linking, ScrollView, Image } 
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
+ 
+//Code Attribution
+//Title: TypeScript Arrays
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_arrays.php
 
+// ==================== DATA ====================//
 const venues = [
   {
-    id: '1',
-    name: 'Sandton Campus',
-    address: '150 Rivonia Rd, Sandton, Johannesburg, 2196',
-    maps: 'https://www.google.com/maps?q=150+Rivonia+Rd+Sandton+Johannesburg',
-    image: 'https://i.postimg.cc/t4fj9Fmq/Picture4.png', // replace with your own
+    id: '1',// Unique ID for the venue
+    name: 'Sandton Campus',// Venue name
+    address: '150 Rivonia Rd, Sandton, Johannesburg, 2196',// Venue address
+    maps: 'https://www.google.com/maps?q=150+Rivonia+Rd+Sandton+Johannesburg',// Google Maps link
+    image: 'https://i.postimg.cc/t4fj9Fmq/Picture4.png', // image URL
   },
   {
-    id: '2',
-    name: 'Soweto Campus',
-    address: 'University of Johannesburg, Soweto Campus, Chris Hani Rd, Soweto, 1804',
-    maps: 'https://www.google.com/maps?q=University+of+Johannesburg+Soweto+Campus',
-    image: 'https://i.postimg.cc/jC0xqPjv/Picture5.png', // replace with your own
+    id: '2',// Unique ID for the venue
+    name: 'Soweto Campus',// Venue name
+    address: 'University of Johannesburg, Soweto Campus, Chris Hani Rd, Soweto, 1804',// Venue address
+    maps: 'https://www.google.com/maps?q=University+of+Johannesburg+Soweto+Campus',// Google Maps link
+    image: 'https://i.postimg.cc/jC0xqPjv/Picture5.png', // image URL
   },
   {
-    id: '3',
-    name: 'Rosebank Office',
-    address: 'Rosebank Towers, 15 Biermann Ave, Rosebank, Johannesburg, 2196',
-    maps: 'https://www.google.com/maps?q=Rosebank+Towers+Johannesburg',
-    image: 'https://i.postimg.cc/cHk7z4Js/Picture6.png', // replace with your own
+    id: '3',// Unique ID for the venue
+    name: 'Rosebank Office',// Venue name
+    address: 'Rosebank Towers, 15 Biermann Ave, Rosebank, Johannesburg, 2196',// Venue address
+    maps: 'https://www.google.com/maps?q=Rosebank+Towers+Johannesburg',// Google Maps link
+    image: 'https://i.postimg.cc/cHk7z4Js/Picture6.png', // image URL
   },
 ];
 
-export default function ContactScreen() {
+//Code Attribution
+//Title: TypeScript Functions
+//Author: W3Schools
+//Date: 18 October 2025
+//Version: Not specified
+//Availability: https://www.w3schools.com/typescript/typescript_functions.php
+//===================== MAIN COMPONENT ====================//
+export default function ContactScreen() {// ContactScreen component
+  // Navigation prop
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
-  return (
+//===================== RENDER ====================//
+  return (// Main scrollable container
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       {/* Header Section */}
       <View style={styles.headerCard}>
         <Text style={styles.mainTitle}>Empowering the Nation</Text>
         <Text style={styles.subtitle}>We're here to help you achieve your goals.</Text>
       </View>
-      <TouchableOpacity
+      <TouchableOpacity // Sign Up button
         style={styles.signUpButton}
         onPress={() => navigation.navigate('SignUp')}
       >
@@ -62,7 +79,7 @@ export default function ContactScreen() {
       {/* Venues Section */}
       <Text style={styles.venuesTitle}>Our Venues in Johannesburg</Text>
 
-      {venues.map((venue) => (
+      {venues.map((venue) => (// Map through venues array
         <View key={venue.id} style={styles.venueCard}>
           <Text style={styles.venueLocation}>Johannesburg - {venue.name}</Text>
           <Text style={styles.venueAddress}>{venue.address}</Text>
@@ -82,15 +99,15 @@ export default function ContactScreen() {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { marginTop: 16,
-    flex: 1,
-    backgroundColor: '#f5f5f5'
+// ==================== STYLES ====================//
+const styles = StyleSheet.create({// Styles for ContactScreen component
+  container: { marginTop: 16,// Main container style
+    flex: 1,// Flex to fill the screen
+    backgroundColor: '#f5f5f5'// Background color
   },
-  contentContainer: {
-    padding: 16,
-    paddingBottom: 32
+  contentContainer: {// Content container style
+    padding: 16,// Padding around content
+    paddingBottom: 32// Extra bottom padding
   },
   headerCard: {
     backgroundColor: '#00b6b2',
