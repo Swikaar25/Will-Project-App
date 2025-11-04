@@ -276,6 +276,7 @@ const styles = StyleSheet.create({
   mainTitle: {
     fontSize: 22,
     fontWeight: "bold",
+    marginTop: 12,
     marginBottom: 16,
     textAlign: "center",
     color: "#2E2E2E",

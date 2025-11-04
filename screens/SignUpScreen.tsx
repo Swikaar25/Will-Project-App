@@ -8,37 +8,136 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Alert,
+  Modal,
+  Animated,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../App';
 
+/*--CODE ATTRIBUTION--*/
+/*--TITLE: TypeScript Object Types--*/
+/*--AUTHOR: W3Schools--*/
+/*--DATE: Accessed 2025--*/
+/*--VERSION: Current--*/
+/*--AVAILABLE: https://www.w3schools.com/typescript/typescript_object_types.php--*/
 
-//Code Attribution
-//Title: TypeScript Object Types
-//Author: W3Schools
-//Date: 18 October 2025
-//Version: Not specified
-//Availability: https://www.w3schools.com/typescript/typescript_object_types.php
 
 // ==================== TYPES ====================//
-type SignUpNavProp = StackNavigationProp<RootStackParamList, 'SignUp'>;
+type SignUpNavProp = StackNavigationProp<RootStackParamList, 'SignUp'>;// Navigation prop type for SignUp screen
 
-interface Props {
+interface Props {// Props interface for SignUpScreen component
   navigation: SignUpNavProp;
+}// Navigation prop from React Navigation
+
+interface CustomAlertProps {// Props interface for CustomAlert component
+  visible: boolean;// Visibility of the alert
+  title: string;// Title of the alert
+  message: string;// Message of the alert
+  onClose: () => void;// Callback function to close the alert
+  type?: 'error' | 'success';// Type of the alert
 }
- 
-//Code Attribution
-//Title: TypeScript Simple Types
-//Author: W3Schools
-//Date: 18 October 2025
-//Version: Not specified
-//Availability: https://www.w3schools.com/typescript/typescript_simple_types.php
+/*--CODE ATTRIBUTION--*/
+/*--TITLE: React Components--*/
+/*--AUTHOR: W3Schools--*/
+/*--DATE: Accessed 2025--*/
+/*--VERSION: Current--*/
+/*--AVAILABLE: https://www.w3schools.com/react/react_components.asp--*/
+
+// ==================== CUSTOM ALERT COMPONENT ====================//
+const CustomAlert: React.FC<CustomAlertProps> = ({ // Destructuring props
+  visible, // Visibility of the alert
+  title, // Title of the alert
+  message, // Message of the alert
+  onClose, // Callback function to close the alert
+  type = 'error' // Type of the alert
+}) => {
+  const [scaleAnim] = useState(new Animated.Value(0));
+  /*--CODE ATTRIBUTION--*/
+  /*--TITLE: React useEffect Hook--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/react/react_useeffect.asp--*/ 
+
+  React.useEffect(() => {// Animation effect when alert visibility changes
+    if (visible) {// If alert is visible
+      Animated.spring(scaleAnim, {// Spring animation for scaling
+        toValue: 1,// Scale to original size
+        tension: 50,// Spring tension
+        friction: 7,// Spring friction
+        useNativeDriver: true,// Use native driver for better performance
+      }).start();
+    } else {
+      scaleAnim.setValue(0);// Reset scale when alert is not visible
+    }
+  }, [visible]);// Dependency array to trigger effect on visibility change
+    /*--CODE ATTRIBUTION--*/
+  /*--TITLE: TypeScript Functions--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/typescript/typescript_functions.php--*/
+
+  const getIconName = () => {// Function to get icon name based on alert type
+    return type === 'error' ? 'close-circle' : 'checkmark-circle';
+  };
+    /*--CODE ATTRIBUTION--*/
+  /*--TITLE: React Conditional Rendering--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/react/react_conditional_rendering.asp--*/
+
+  const getIconColor = () => {// Function to get icon color based on alert type
+    return type === 'error' ? '#ff4757' : '#00b6b2';
+  };
+
+  return (// Render the modal alert
+    <Modal// Modal component for alert
+      transparent// Transparent background
+      visible={visible}// Visibility controlled by prop
+      animationType="fade"// Fade animation
+      onRequestClose={onClose}// Close callback
+    >
+      <View style={styles.alertOverlay}>
+        <Animated.View 
+          style={[
+            styles.alertContainer,
+            {
+              transform: [{ scale: scaleAnim }]// Scale animation
+            }
+          ]}
+        >
+          <View style={[styles.alertIconContainer, { backgroundColor: getIconColor() + '15' }]}>
+            <Ionicons name={getIconName()} size={50} color={getIconColor()} />
+          </View>
+          
+          <Text style={styles.alertTitle}>{title}</Text>
+          <Text style={styles.alertMessage}>{message}</Text>
+          
+          <TouchableOpacity 
+            style={[styles.alertButton, { backgroundColor: getIconColor() }]}// Button style based on alert type
+            onPress={onClose}// Close alert on press
+            activeOpacity={0.8}// Touchable opacity effect
+          >
+            <Text style={styles.alertButtonText}>OK</Text>
+          </TouchableOpacity>
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+};
 
 // ==================== MAIN COMPONENT ====================//
-export default function SignUpScreen({ navigation }: Props) {
- // ==================== STATE ====================// 
+export default function SignUpScreen({ navigation }: Props) {// Destructuring navigation prop
+    /*--CODE ATTRIBUTION--*
+  /*--TITLE: React useState Hook--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/react/react_usestate.asp--*/
+  // ==================== STATE ====================// 
   const [fullName, setFullName] = useState('');// State for full name input
   const [email, setEmail] = useState('');// State for email input
   const [phone, setPhone] = useState('');// State for phone input
@@ -46,59 +145,72 @@ export default function SignUpScreen({ navigation }: Props) {
   const [confirmPassword, setConfirmPassword] = useState('');// State for confirm password input
   const [showPassword, setShowPassword] = useState(false);// State for showing password
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);// State for showing confirm password
- 
-  //Code Attribution
-  //Title: TypeScript Functions
-  //Author: W3Schools
-  //Date: 18 October 2025
-  //Version: Not specified
-  //Availability: https://www.w3schools.com/typescript/typescript_functions.php
+
+  // Custom alert state
+  const [alertVisible, setAlertVisible] = useState(false);// State for alert visibility
+  const [alertTitle, setAlertTitle] = useState('');// State for alert title
+  const [alertMessage, setAlertMessage] = useState('');// State for alert message
+  const [alertType, setAlertType] = useState<'error' | 'success'>('error');// State for alert type
+
+  // Custom alert function
+  const showAlert = (title: string, message: string, type: 'error' | 'success' = 'error') => {// Function to show custom alert
+    setAlertTitle(title);// Set alert title
+    setAlertMessage(message);// Set alert message
+    setAlertType(type);// Set alert type
+    setAlertVisible(true);// Show alert
+  };
+    /*--CODE ATTRIBUTION--*/
+  /*--TITLE: TypeScript Basic Types--*/
+  /*--AUTHOR: W3Schools--*/
+  /*--DATE: Accessed 2025--*/
+  /*--VERSION: Current--*/
+  /*--AVAILABLE: https://www.w3schools.com/typescript/typescript_simple_types.php--*/
 
   // ==================== HANDLERS ====================//
-  const handleSignUp = () => {// Function to handle sign up button press
+  const handleSignUp = () => {// Handler for sign up button press
     // Basic validation
     if (!fullName || !email || !phone || !password || !confirmPassword) {// Check for empty fields
-      Alert.alert('Error', 'Please fill in all fields');// Show alert if any field is empty
-      return;// Exit function
+      showAlert('Oops!', 'Please fill in all fields to continue');//  Show alert for missing fields
+      return;
     }
 
-    if (password !== confirmPassword) {// Check if passwords match
-      Alert.alert('Error', 'Passwords do not match');// Show alert if passwords do not match
-      return;// Exit function
+    if (password !== confirmPassword) {// Check for password match
+      showAlert('Password Mismatch', 'The passwords you entered do not match');
+      return;
     }
 
-    if (password.length < 6) {// Check for password length
-      Alert.alert('Error', 'Password must be at least 6 characters');// Show alert if password is too short
-      return;// Exit function
+    if (password.length < 6) {// Check for password strength
+      showAlert('Weak Password', 'Password must be at least 6 characters long');
+      return;
     }
 
     // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;// Simple regex for email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;// Simple email regex
     if (!emailRegex.test(email)) {
-      Alert.alert('Error', 'Please enter a valid email address');// Show alert if email is invalid
-      return;// Exit function
+      showAlert('Invalid Email', 'Please enter a valid email address');
+      return;
     }
 
     // Phone validation (exactly 10 digits)
-    const digitsOnly = phone.replace(/\D/g, '');
+    const digitsOnly = phone.replace(/\D/g, '');// Remove non-digit characters
     if (digitsOnly.length !== 10) {
-      Alert.alert('Error', 'Please enter a valid 10-digit phone number');// Show alert if phone number is invalid
-      return;// Exit function
-      
+      showAlert('Invalid Phone', 'Please enter a valid 10-digit phone number');
+      return;
     }
 
     // If all validation passes, navigate to congratulations screen
-    navigation.replace('Congratulations', undefined);
+    navigation.replace('Congratulations', undefined);// Navigate to Congratulations screen
   };
+
   // ==================== RENDER ====================//
-  return (// Main container
-    <KeyboardAvoidingView// Keyboard avoiding view for better input handling
-      style={styles.container}// Full screen container
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}// Keyboard behavior based on platform
+  return (// Render the sign up screen
+    <KeyboardAvoidingView
+      style={styles.container}// Main container style
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}// Keyboard avoiding behavior
     >
-      <ScrollView// Scroll view for form content
-        showsVerticalScrollIndicator={false}// Hide vertical scroll indicator
-        contentContainerStyle={styles.scrollContent}// Scroll content styling
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}// Scroll content style
       >
         {/* Header */}
         <View style={styles.header}>
@@ -128,7 +240,7 @@ export default function SignUpScreen({ navigation }: Props) {
             <View style={styles.inputWrapper}>
               <Ionicons name="person-outline" size={20} color="#888" style={styles.inputIcon} />
               <TextInput
-                style={styles.input}// Full name input field
+                style={styles.input}
                 placeholder="Enter your full name"
                 value={fullName}
                 onChangeText={setFullName}
@@ -241,9 +353,26 @@ export default function SignUpScreen({ navigation }: Props) {
           </View>
         </View>
       </ScrollView>
+
+      {/* Custom Alert */}
+      <CustomAlert
+        visible={alertVisible}
+        title={alertTitle}
+        message={alertMessage}
+        type={alertType}
+        onClose={() => setAlertVisible(false)}
+      />
     </KeyboardAvoidingView>
   );
 }
+/*--CODE ATTRIBUTION--*/
+/*--TITLE: React CSS Styling--*/
+/*--AUTHOR: W3Schools--*/
+/*--DATE: Accessed 2025--*/
+/*--VERSION: Current--*/
+/*--AVAILABLE: https://www.w3schools.com/react/react_css.asp--*/
+
+
 // ==================== STYLES ====================//
 const styles = StyleSheet.create({
   container: {
@@ -369,5 +498,65 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#00b6b2',
     fontWeight: 'bold',
+  },
+  // Custom Alert Styles
+  alertOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  alertContainer: {
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 30,
+    width: '90%',
+    maxWidth: 400,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.25,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  alertIconContainer: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  alertTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+  alertMessage: {
+    fontSize: 16,
+    color: '#666',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 25,
+  },
+  alertButton: {
+    paddingVertical: 14,
+    paddingHorizontal: 50,
+    borderRadius: 10,
+    minWidth: 120,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  alertButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+    textAlign: 'center',
   },
 });
