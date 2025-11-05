@@ -74,7 +74,7 @@ const courses = [
     price: 1500,
     duration: '6 months',
     image: 'https://i.pinimg.com/736x/eb/cc/f7/ebccf7a13b8c53d7ec3e8e80af975977.jpg',
-    category: 'Technology',
+    category: 'Outdoor Skills',
     shortDescription: 'Design and maintain outdoor spaces. Garden planning and landscape design.',
     fullDescription:
       'Discover the art and science of landscaping with this hands-on course. Learn about soil preparation, plant selection, and outdoor design techniques. The course also covers sustainable gardening practices, irrigation, and seasonal care, making you confident in creating and maintaining beautiful green spaces.',
